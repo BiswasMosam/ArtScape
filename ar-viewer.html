@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtScape - AR Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="ar-body">
+    <div class="ar-container">
+        <!-- Video element for camera feed -->
+        <video id="camera" autoplay playsinline></video>
+        
+        <!-- Canvas for AR rendering -->
+        <canvas id="ar-canvas"></canvas>
+
+        <!-- AR Overlay UI -->
+        <div class="ar-overlay">
+            <div class="ar-header">
+                <button class="btn-back" onclick="window.location.href='dashboard.html'">← Back</button>
+                <div class="location-info">
+                    <span id="locationStatus">📍 Searching for art...</span>
+                </div>
+            </div>
+
+            <div class="ar-footer">
+                <div class="nearby-art" id="nearbyArt">
+                    <p>No art installations nearby</p>
+                </div>
+            </div>
+
+            <!-- Art Info Panel -->
+            <div class="art-info-panel hidden" id="artInfoPanel">
+                <div class="art-info-content">
+                    <h3 id="artTitle">Art Title</h3>
+                    <p id="artArtist">Artist Name</p>
+                    <p id="artDescription">Description</p>
+                    <button onclick="closeArtInfo()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Initializing AR...</p>
+        </div>
+    </div>
+
+    <script src="ar-engine.js"></script>
+</body>
+</html>
