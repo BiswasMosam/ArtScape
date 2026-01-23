@@ -31,11 +31,20 @@ mongoose.connect(MONGODB_URI, {
 const authRoutes = require('./routes/auth');
 const artRoutes = require('./routes/art');
 
+// Mount API routes with /ArtScape prefix
+app.use('/ArtScape/api/auth', authRoutes);
+app.use('/ArtScape/api/art', artRoutes);
+
+// Also mount without prefix for backward compatibility
 app.use('/api/auth', authRoutes);
 app.use('/api/art', artRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
+    res.json({ status: 'OK', message: 'ArtScape API is running' });
+});
+
+app.get('/ArtScape/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'ArtScape API is running' });
 });
 

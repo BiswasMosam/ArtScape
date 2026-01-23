@@ -1,5 +1,6 @@
 // Authentication Logic
-const API_URL = 'http://localhost:3000/api';
+const API_BASE = window.location.pathname.includes('ArtScape') ? '/ArtScape' : '';
+const API_URL = `${window.location.origin}${API_BASE}/api`;
 
 function toggleAuth() {
     const loginForm = document.getElementById('loginForm');

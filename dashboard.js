@@ -1,5 +1,6 @@
 // Dashboard Logic
-const API_URL = 'http://localhost:3000/api';
+const API_BASE = window.location.pathname.includes('ArtScape') ? '/ArtScape' : '';
+const API_URL = `${window.location.origin}${API_BASE}/api`;
 
 window.addEventListener('load', async () => {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
