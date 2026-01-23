@@ -32,6 +32,7 @@ async function handleLogin(event) {
             localStorage.setItem('user', JSON.stringify(data.user));
             window.location.href = 'dashboard.html';
         } else {
+            console.error('Login failed:', data);
             showError(data.message || 'Login failed');
         }
     } catch (error) {
@@ -63,6 +64,7 @@ async function handleSignup(event) {
             localStorage.setItem('user', JSON.stringify(data.user));
             window.location.href = 'dashboard.html';
         } else {
+            console.error('Signup failed:', data);
             showError(data.message || 'Signup failed');
         }
     } catch (error) {

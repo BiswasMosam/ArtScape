@@ -44,7 +44,19 @@ userSchema.pre('save', async function(next) {
 
 // Method to compare passwords
 userSchema.methods.comparePassword = async function(candidatePassword) {
-    return await bcrypt.compare(candidatePassword, this.password);
+    try {
+        return await bcrypt.compare(candidatePassword, this.password);
+    } catch (error) {
+        // Some older/hand-created DB records may contain a non-bcrypt password.
+        // If it matches exactly, migrate it to a bcrypt hash on successful login.
+        if (typeof this.password === 'string' && this.password === candidatePassword) {
+            this.password = candidatePassword;
+            await this.save();
+            return true;
+        }
+
+        return false;
+    }
 };
 
 module.exports = mongoose.model('User', userSchema);
