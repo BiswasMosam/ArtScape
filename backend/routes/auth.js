@@ -59,7 +59,18 @@ router.post('/signup', [
         });
     } catch (error) {
         console.error('Signup error:', error);
-        res.status(500).json({ message: 'Server error' });
+
+        // Common cases: duplicate email (E11000) or MongoDB user lacks write privileges.
+        const isDev = (process.env.NODE_ENV || 'development') !== 'production';
+
+        if (error && (error.code === 11000 || error.code === 11001)) {
+            return res.status(409).json({ message: 'Email already in use' });
+        }
+
+        return res.status(500).json({
+            message: 'Server error',
+            error: isDev ? error.message : undefined
+        });
     }
 });
 
@@ -111,7 +122,11 @@ router.post('/login', [
         });
     } catch (error) {
         console.error('Login error:', error);
-        res.status(500).json({ message: 'Server error' });
+        const isDev = (process.env.NODE_ENV || 'development') !== 'production';
+        res.status(500).json({
+            message: 'Server error',
+            error: isDev ? error.message : undefined
+        });
     }
 });
 

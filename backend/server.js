@@ -6,6 +6,14 @@ require('dotenv').config();
 
 const app = express();
 
+// Avoid stale JS/CSS being cached during rapid deployments
+app.use((req, res, next) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    next();
+});
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -50,6 +58,10 @@ app.get('/ArtScape/api/health', (req, res) => {
 
 // Fallback to serve index.html for all non-API routes
 app.get('*', (req, res) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/ArtScape/api')) {
+        return res.status(404).json({ message: 'Not Found' });
+    }
+
     res.sendFile(path.join(__dirname, '../index.html'));
 });
 
