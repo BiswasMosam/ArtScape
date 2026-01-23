@@ -1,6 +1,6 @@
 // Dashboard Logic
-const API_BASE = window.location.pathname.includes('ArtScape') ? '/ArtScape' : '';
-const API_URL = `${window.location.origin}${API_BASE}/api`;
+// Use same-origin API so it works on Render without hardcoding localhost.
+const API_URL = `${window.location.origin}/api`;
 
 window.addEventListener('load', async () => {
     const user = JSON.parse(localStorage.getItem('user') || '{}');

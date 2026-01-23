@@ -521,3 +521,29 @@ header {
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    header {
+        margin-bottom: 24px;
+    }
+
+    .hero {
+        margin-bottom: 30px;
+    }
+
+    .hero h2 {
+        font-size: 1.7rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .auth-form {
+        padding: 22px;
+    }
+}

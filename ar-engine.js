@@ -1,7 +1,8 @@
 // ArtScape AR Engine
 // Handles AR rendering, location tracking, and art placement
 
-const API_URL = 'http://localhost:3000/api';
+// Use same-origin API so it works on Render without hardcoding localhost.
+const API_URL = `${window.location.origin}/api`;
 
 class AREngine {
     constructor() {

@@ -1,5 +1,6 @@
 // Admin Panel Logic
-const API_URL = 'http://localhost:3000/api';
+// Use same-origin API so it works on Render without hardcoding localhost.
+const API_URL = `${window.location.origin}/api`;
 
 let currentLocation = null;
 
