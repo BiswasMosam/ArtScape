@@ -39,6 +39,11 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'ArtScape API is running' });
 });
 
+// Fallback to serve index.html for all non-API routes
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../index.html'));
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
     console.error(err.stack);
