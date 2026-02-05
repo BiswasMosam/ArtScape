@@ -11,7 +11,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-this-in-pro
 // @access  Public
 router.post('/signup', [
     body('name').trim().notEmpty().withMessage('Name is required'),
-    body('email').isEmail().withMessage('Please enter a valid email'),
+    body('email').trim().isEmail().withMessage('Please enter a valid email').normalizeEmail(),
     body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
 ], async (req, res) => {
     // Validate input
@@ -21,10 +21,11 @@ router.post('/signup', [
     }
 
     const { name, email, password } = req.body;
+    const normalizedEmail = String(email || '').trim().toLowerCase();
 
     try {
         // Check if user already exists
-        let user = await User.findOne({ email });
+        let user = await User.findOne({ email: normalizedEmail });
         if (user) {
             return res.status(400).json({ message: 'User already exists' });
         }
@@ -32,7 +33,7 @@ router.post('/signup', [
         // Create new user
         user = new User({
             name,
-            email,
+            email: normalizedEmail,
             password,
             isAdmin: false // Set to true manually in database for admin users
         });
@@ -78,7 +79,7 @@ router.post('/signup', [
 // @desc    Login user
 // @access  Public
 router.post('/login', [
-    body('email').isEmail().withMessage('Please enter a valid email'),
+    body('email').trim().isEmail().withMessage('Please enter a valid email').normalizeEmail(),
     body('password').notEmpty().withMessage('Password is required')
 ], async (req, res) => {
     // Validate input
@@ -88,10 +89,11 @@ router.post('/login', [
     }
 
     const { email, password } = req.body;
+    const normalizedEmail = String(email || '').trim().toLowerCase();
 
     try {
         // Check if user exists
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: normalizedEmail });
         if (!user) {
             return res.status(400).json({ message: 'Invalid credentials' });
         }
